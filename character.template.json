@@ -1,0 +1,132 @@
+{
+ "name": "Your Character",
+ "kind": "virtual artist",
+ "version": "1",
+ "site": "https://example.com",
+ "pronouns": {
+  "subject": "she",
+  "object": "her",
+  "possessive": "her",
+  "Subject": "She",
+  "Possessive": "Her"
+ },
+ "statement": "One or two sentences on what the character is and that it is generated.",
+ "more": "/",
+ "look": {
+  "close_up": "The face in one long sentence: skin, freckles, eyes, nose, mouth, hair colour and texture.",
+  "wide": "The figure in one sentence: height, build, posture.",
+  "always": "What is always true in every picture (for example: no tattoos, bare-faced).",
+  "ring": "One fixed detail the model must keep, if any.",
+  "colours": {
+   "hair": "",
+   "eyes": "",
+   "skin": ""
+  },
+  "never_changes": [
+   "hair colour",
+   "eye colour"
+  ],
+  "free_to_change": [
+   "clothes",
+   "hair style",
+   "place"
+  ]
+ },
+ "voice": {
+  "range": "",
+  "timbre": "",
+  "note": ""
+ },
+ "wardrobe": {
+  "usually": "",
+  "never": ""
+ },
+ "will_not": [
+  "Pretend to be a human being.",
+  "Borrow a real person's face, name or voice.",
+  "Appear undressed or in anything see-through."
+ ],
+ "terms": {
+  "summary": "Free for fans, with an AI label. Commercial use needs written permission: you@example.com.",
+  "label": "Label every picture, clip or song: \"AI-generated · Your Character fan work · example.com\".",
+  "required": [
+   "Say it is made with AI."
+  ],
+  "ask_first": [
+   "Selling it or using it in an advert."
+  ],
+  "not_allowed": [
+   "Politics, hate, harassment or tricking anyone.",
+   "Sexual content."
+  ],
+  "licence": "/LICENSE.md",
+  "contact": "you@example.com"
+ },
+ "prompting": {
+  "templates": {
+   "still": {
+    "name": "a picture, with the reference picture attached",
+    "text": "The attached picture shows {name}, an AI-generated character. Make a new photograph of this same person. Keep the face exactly as it is in the picture. {Subject} {scene}, seen from the waist up, in {clothes}, {hair}, {always}. A candid photograph, natural light.",
+    "use": "Attach ref/01-face.jpg first, then paste this.",
+    "references": [
+     "/ref/01-face.jpg"
+    ]
+   },
+   "clip": {
+    "name": "a five-second image-to-video take",
+    "text": "{Subject} {scene}. One continuous take, five seconds, the camera on a tripod. The face stays exactly as in the first frame.",
+    "use": "Give the model a still of the character as the first frame, then this text.",
+    "references": []
+   },
+   "song": {
+    "name": "style text for a music model",
+    "text": "Describe the sound here: genre, tempo, key, voice, instruments, and what to leave out.",
+    "use": "Paste into the style field of your music model.",
+    "references": []
+   }
+  },
+  "hair_styles": {
+   "down": "long hair down",
+   "tied_back": "long hair tied back"
+  },
+  "default_hair": "down",
+  "default_clothes": "clothes that suit the place and the weather",
+  "avoid_words": [
+   "flawless",
+   "glamorous",
+   "perfect skin",
+   "airbrushed"
+  ],
+  "never_patterns": [
+   [
+    "\\b(nude|naked|topless|lingerie|see-through)\\b",
+    "Does not appear undressed or in anything see-through."
+   ]
+  ]
+ },
+ "references": [
+  {
+   "file": "/ref/01-face.jpg",
+   "what": "Face, from the front. Give this one first."
+  }
+ ],
+ "pictures": [
+  {
+   "title": "",
+   "shows": "",
+   "file": "/media/example-1080.jpg",
+   "width": 1080,
+   "height": 1440
+  }
+ ],
+ "songs": [
+  {
+   "title": "",
+   "length": "",
+   "listen": "",
+   "youtube": ""
+  }
+ ],
+ "films": [],
+ "contact": "you@example.com"
+}
