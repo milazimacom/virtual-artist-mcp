@@ -60,7 +60,24 @@ Or skip the install and use the public one:
 { "mcpServers": { "mila-zima": { "type": "http", "url": "https://milazima.com/mcp" } } }
 ```
 
-## Your own character
+## Your own character in five minutes
+
+```bash
+cp character.template.json character.json
+# 1. open character.json; fill name, pronouns, look.close_up, look.wide, wardrobe, will_not. Leave the rest for later.
+# 2. put two or three reference pictures somewhere public and list them under references.
+python3 server.py character.json --call get_character '{}'          # does it read?
+python3 server.py character.json --call build_prompt '{"kind":"still","scene":"waits at a bus stop in the rain"}'
+python3 server.py character.json --call check_prompt '{"text":"a photo of her in a Nike hoodie"}'   # the brand line should warn
+```
+
+Then add it to your client and ask it to "build a prompt for a picture of <name> reading on a train":
+
+```json
+{ "mcpServers": { "my-character": { "command": "python3", "args": ["/path/to/server.py", "/path/to/character.json"] } } }
+```
+
+The long version:
 
 1. Copy `character.template.json` to `character.json` and fill it in. Every text field is plain English; the model reads it as written.
 2. `look.close_up` and `look.wide` are the sentences that go into every prompt. Write them once, carefully, from your reference pictures.

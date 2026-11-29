@@ -101,6 +101,10 @@
    [
     "\\b(nude|naked|topless|lingerie|see-through)\\b",
     "Does not appear undressed or in anything see-through."
+   ],
+   [
+    "\\b(nike|adidas|gucci|prada|chanel|louis vuitton|zara|h&m)\\b",
+    "Wears no logo and no designer's name. Replace brand names with a plain description of the clothes."
    ]
   ]
  },
