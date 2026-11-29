@@ -16,8 +16,9 @@ Tools: get_character, get_rules, build_prompt, check_prompt, list_pictures, list
 import os, re, sys, json, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 PROTOCOLS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
+CAPABILITIES = {'tools': {'listChanged': False}, 'resources': {'listChanged': False, 'subscribe': False}, 'prompts': {'listChanged': False}}
 LIMITS = {'scene': 1500, 'clothes': 400, 'hair': 40, 'kind': 40, 'text': 12000, 'film': 80}
 BATCH_LIMIT = 20
 _cache = {}
@@ -206,8 +207,12 @@ class Server:
         try:
             if method == 'initialize':
                 v = p.get('protocolVersion')
-                r = {'protocolVersion': v if v in PROTOCOLS else PROTOCOLS[1], 'capabilities': {'tools': {'listChanged': False}, 'resources': {'listChanged': False, 'subscribe': False}, 'prompts': {'listChanged': False}},
-                     'serverInfo': self.info(), 'instructions': self.instructions()}
+                # a known version is echoed; an unknown one (older or newer) gets the newest this server speaks
+                r = {'protocolVersion': v if v in PROTOCOLS else PROTOCOLS[0], 'capabilities': CAPABILITIES, 'serverInfo': self.info(), 'instructions': self.instructions()}
+            elif method == 'server/discover':
+                # MCP 2026-07-28 discovery: the same facts as initialize in the newer shape; the server is stateless, so anyone may cache it
+                r = {'resultType': 'complete', 'supportedVersions': list(PROTOCOLS), 'capabilities': CAPABILITIES, 'instructions': self.instructions(),
+                     '_meta': {'io.modelcontextprotocol/serverInfo': self.info()}, 'ttlMs': 3600000, 'cacheScope': 'public'}
             elif method == 'ping': r = {}
             elif method == 'tools/list':
                 r = {'tools': [{'name': a, 'title': b, 'description': c, 'inputSchema': d, 'outputSchema': o,
