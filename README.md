@@ -60,6 +60,13 @@ Or skip the install and use the public one:
 { "mcpServers": { "mila-zima": { "type": "http", "url": "https://milazima.com/mcp" } } }
 ```
 
+Docker, for a check that the server starts and answers `initialize` and `tools/list` with no keys:
+
+```bash
+docker build -t virtual-artist-mcp .
+docker run -i --rm virtual-artist-mcp
+```
+
 ## Your own character in five minutes
 
 ```bash
